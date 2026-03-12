@@ -1,0 +1,61 @@
+{
+  "name": "openclaw-websocket-channel",
+  "version": "0.1.0",
+  "description": "OpenClaw channel plugin with WebSocket transport and token-based authentication",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AibajiDev/openclaw_plugin.git"
+  },
+  "homepage": "https://github.com/AibajiDev/openclaw_plugin#readme",
+  "bugs": {
+    "url": "https://github.com/AibajiDev/openclaw_plugin/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "openclaw",
+    "channel",
+    "websocket",
+    "plugin",
+    "gateway"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  },
+  "clawdbot": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48",
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.10",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "clawdbot": ">=2026.1.0",
+    "openclaw": ">=2026.1.0"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    },
+    "clawdbot": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

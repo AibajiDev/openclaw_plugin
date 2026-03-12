@@ -1,0 +1,12 @@
+{
+  "id": "openclaw-websocket-channel",
+  "name": "OpenClaw WebSocket Channel",
+  "version": "0.1.0",
+  "description": "OpenClaw channel plugin with WebSocket transport and token-based authentication",
+  "channels": ["openclaw-websocket-channel"],
+  "configSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+  }
+}
