@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-PLUGIN_ID="openclaw-websocket-channel"
-PLUGIN_NAME="OpenClaw WebSocket Channel"
+PLUGIN_ID="aibaji-channel"
+PLUGIN_NAME="Simple IM TS"
 
 echo "正在卸载 ${PLUGIN_NAME}..."
 

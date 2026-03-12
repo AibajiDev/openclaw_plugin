@@ -10,7 +10,7 @@
  *   openclaw plugins install .
  *
  * 配置：
- *   openclaw onboard openclaw-websocket-channel
+ *   openclaw onboard aibaji-channel
  */
 
 import SimpleIMChannelAdapter from './adapter';
@@ -22,7 +22,7 @@ let runtime: PluginRuntime | null = null;
 // 设置运行时
 export function setSimpleIMRuntime(next: PluginRuntime) {
   runtime = next;
-  console.log('WebSocket channel runtime set successfully');
+  console.log('Simple IM channel runtime set successfully');
 }
 
 // 获取OpenClaw运行时
@@ -87,9 +87,9 @@ function isRealRuntime(runtime: any): boolean {
   return !!runtime?.channel?.reply?.dispatchReplyFromConfig;
 }
 
-const CHANNEL_ID = 'openclaw-websocket-channel';
-const CHANNEL_LABEL = 'WebSocket Channel';
-const CHANNEL_BLURB = 'OpenClaw channel plugin with WebSocket transport and token-based authentication';
+const CHANNEL_ID = 'aibaji-channel';
+const CHANNEL_LABEL = 'Simple IM TS';
+const CHANNEL_BLURB = 'Simple IM channel plugin with WebSocket support and token authentication';
 
 // 辅助函数：获取插件配置
 function getSimpleIMConfig(cfg: any): SimpleIMChannelConfig {
@@ -148,7 +148,7 @@ const simpleIMOnboardingAdapter = {
     return {
       channel: CHANNEL_ID,
       configured,
-      statusLines: [`WebSocket Channel: ${configured ? "configured ✓" : "needs token & WebSocket endpoint"}`],
+      statusLines: [`Simple IM TS: ${configured ? "configured ✓" : "needs token & WebSocket endpoint"}`],
       selectionHint: configured ? "configured" : "needs configuration"
     };
   },
@@ -162,7 +162,7 @@ const simpleIMOnboardingAdapter = {
 
     await prompter.note(
       [
-        "📖 WebSocket Channel 插件配置",
+        "📖 Simple IM TS 插件配置",
         "",
         "1) 输入 WebSocket 服务器的 URL",
         "2) 输入用于认证的 token（将在 Header 中发送）",
@@ -375,7 +375,7 @@ export const simpleIMPlugin: ChannelPlugin<ResolvedSimpleIMAccount> = {
       {
         label: CHANNEL_LABEL,
         name: 'websocketChannel',
-        description: 'WebSocket channel operations',
+        description: 'Simple IM channel operations',
         parameters: {
           type: 'object',
           properties: {
@@ -990,7 +990,7 @@ export const plugin = {
   name: CHANNEL_LABEL,
   description: CHANNEL_BLURB,
   register: (api: PluginApi) => {
-    console.log('WebSocket channel plugin registered');
+    console.log('Simple IM channel plugin registered');
     // 设置运行时
     setSimpleIMRuntime(api.runtime);
     api.registerChannel({ plugin: simpleIMPlugin });

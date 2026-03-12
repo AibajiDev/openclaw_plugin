@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-PLUGIN_ID="openclaw-websocket-channel"
-PLUGIN_NAME="OpenClaw WebSocket Channel"
+PLUGIN_ID="aibaji-channel"
+PLUGIN_NAME="Simple IM TS"
 
 if ! command -v openclaw &> /dev/null; then
     echo "错误: openclaw 命令不可用，请确保已安装并添加到 PATH"
@@ -15,14 +15,14 @@ if ! command -v jq &> /dev/null; then
     exit 1
 fi
 
-if [ ! -f "package.json" ] || ! grep -q '"name": "openclaw-websocket-channel"' package.json; then
+if [ ! -f "package.json" ] || ! grep -q '"name": "aibaji-channel"' package.json; then
     echo "错误: 请在 ${PLUGIN_NAME} 仓库根目录中运行此脚本"
     exit 1
 fi
 
 TOKEN="${1:-}"
 WS_ENDPOINT="${2:-ws://localhost:8080}"
-USER_ID="${3:-websocket-user}"
+USER_ID="${3:-default}"
 HEARTBEAT_INTERVAL="${4:-30000}"
 
 if [ -z "$TOKEN" ]; then

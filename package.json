@@ -1,7 +1,7 @@
 {
-  "name": "openclaw-websocket-channel",
-  "version": "0.1.0",
-  "description": "OpenClaw channel plugin with WebSocket transport and token-based authentication",
+  "name": "aibaji-channel",
+  "version": "2026.2.25",
+  "description": "Simple IM channel plugin for OpenClaw with WebSocket support",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AibajiDev/openclaw_plugin.git"

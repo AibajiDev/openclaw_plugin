@@ -1,9 +1,9 @@
 {
-  "id": "openclaw-websocket-channel",
-  "name": "OpenClaw WebSocket Channel",
-  "version": "0.1.0",
-  "description": "OpenClaw channel plugin with WebSocket transport and token-based authentication",
-  "channels": ["openclaw-websocket-channel"],
+  "id": "aibaji-channel",
+  "name": "Simple IM TS",
+  "version": "2026.2.25",
+  "description": "Simple IM channel plugin with WebSocket support and token authentication",
+  "channels": ["aibaji-channel"],
   "configSchema": {
     "type": "object",
     "properties": {},

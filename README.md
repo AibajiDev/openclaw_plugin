@@ -1,6 +1,6 @@
-# OpenClaw WebSocket Channel
+# OpenClaw Simple IM Channel Plugin
 
-OpenClaw WebSocket Channel 是一个基于 WebSocket 的通道插件，用于把 OpenClaw 或 ClawDBot 接到自定义 WebSocket 网关。
+OpenClaw Simple IM Channel Plugin 是一个基于 WebSocket 的通道插件，用于把 OpenClaw 或 ClawDBot 接到自定义 WebSocket 网关。
 
 ## 功能
 
@@ -30,7 +30,7 @@ chmod +x install.sh
 最小示例：
 
 ```bash
-./install.sh demo-token ws://localhost:8080 websocket-user 30000
+./install.sh demo-token ws://localhost:8080 default 30000
 ```
 
 ### 方式二：手动安装
@@ -39,16 +39,16 @@ chmod +x install.sh
 npm ci
 npm run build
 openclaw plugins install .
-openclaw onboard openclaw-websocket-channel
+openclaw onboard aibaji-channel
 ```
 
 然后设置配置：
 
 ```bash
-openclaw config set channels.openclaw-websocket-channel.token "your-token"
-openclaw config set channels.openclaw-websocket-channel.wsEndpoint "ws://localhost:8080"
-openclaw config set channels.openclaw-websocket-channel.userId "websocket-user"
-openclaw config set channels.openclaw-websocket-channel.heartbeatInterval 30000
+openclaw config set channels.aibaji-channel.token "your-token"
+openclaw config set channels.aibaji-channel.wsEndpoint "ws://localhost:8080"
+openclaw config set channels.aibaji-channel.userId "default"
+openclaw config set channels.aibaji-channel.heartbeatInterval 30000
 ```
 
 ## 配置项
@@ -57,7 +57,7 @@ openclaw config set channels.openclaw-websocket-channel.heartbeatInterval 30000
 | --- | --- | --- |
 | token | 无 | WebSocket 认证 token |
 | wsEndpoint | ws://localhost:8080 | WebSocket 服务端地址 |
-| userId | websocket-user | 当前插件发送消息时使用的用户 ID |
+| userId | default | 当前插件发送消息时使用的用户 ID |
 | heartbeatInterval | 30000 | 心跳间隔，单位毫秒 |
 
 ## 本地调试
